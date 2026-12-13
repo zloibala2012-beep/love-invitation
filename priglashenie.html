@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Приглашение на прогулку 💗</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      overflow: hidden; font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe1ec, #e8ddff);
+      color: #55334b;
+    }
+    .card {
+      width: min(90vw, 430px); padding: 42px 24px; text-align: center;
+      background: rgba(255,255,255,.82); border-radius: 28px;
+      box-shadow: 0 18px 55px rgba(111, 63, 105, .16);
+    }
+    .heart { font-size: 48px; margin-bottom: 12px; }
+    h1 { font-size: clamp(25px, 6vw, 34px); margin: 0 0 12px; }
+    p { font-size: 18px; line-height: 1.5; margin: 0 0 30px; }
+    .buttons { display: flex; justify-content: center; align-items: center; gap: 18px; min-height: 54px; }
+    button { border: 0; border-radius: 999px; padding: 14px 28px; font-size: 17px; font-weight: 700; cursor: pointer; }
+    #yes { background: #ff6fa7; color: white; box-shadow: 0 7px 18px #ff9fc4; }
+    #no { background: #eee8f2; color: #725d75; transition: left .16s ease, top .16s ease; }
+    #message { display: none; margin-top: 24px; font-size: 19px; font-weight: 700; color: #d84f8b; }
+    .small { font-size: 13px; opacity: .7; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="heart">💗</div>
+    <h1>Пойдём гулять?</h1>
+    <p>Я бы очень хотел провести с тобой немного времени 😊</p>
+    <div class="buttons" id="buttons">
+      <button id="yes">Да 💕</button>
+      <button id="no">Нет 🙈</button>
+    </div>
+    <div id="message">Урааа! Тогда договорились! 🥰</div>
+    <div class="small">У меня есть для тебя маленькое приглашение</div>
+  </main>
+  <script>
+    const no = document.getElementById('no');
+    const yes = document.getElementById('yes');
+    const message = document.getElementById('message');
+    function runAway() {
+      const margin = 12;
+      const maxX = Math.max(margin, window.innerWidth - no.offsetWidth - margin);
+      const maxY = Math.max(margin, window.innerHeight - no.offsetHeight - margin);
+      no.style.position = 'fixed';
+      no.style.left = (margin + Math.random() * (maxX - margin)) + 'px';
+      no.style.top = (margin + Math.random() * (maxY - margin)) + 'px';
+    }
+    no.addEventListener('pointerenter', runAway);
+    no.addEventListener('click', (event) => { event.preventDefault(); runAway(); });
+    no.addEventListener('touchstart', (event) => { event.preventDefault(); runAway(); }, {passive:false});
+    yes.addEventListener('click', () => {
+      message.style.display = 'block';
+      yes.textContent = '💖';
+      no.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
